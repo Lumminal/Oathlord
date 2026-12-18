@@ -41,8 +41,8 @@ public sealed class WindowSheetlet<T> : Sheetlet<T>
         {
             Texture = sheet.GetTextureOr(windowCfg.WindowBackgroundPath, NanotrasenStylesheet.TextureRoot),
         };
-        backgroundBox.SetPatchMargin(StyleBox.Margin.Horizontal | StyleBox.Margin.Bottom, 2);
-        backgroundBox.SetExpandMargin(StyleBox.Margin.Horizontal | StyleBox.Margin.Bottom, 2);
+        backgroundBox.SetPatchMargin(StyleBox.Margin.All, 4);
+        //backgroundBox.SetExpandMargin(StyleBox.Margin.Horizontal | StyleBox.Margin.Bottom, 2);
         var borderedBackgroundBox = new StyleBoxTexture
         {
             Texture = sheet.GetTextureOr(windowCfg.WindowBackgroundBorderedPath, NanotrasenStylesheet.TextureRoot),
@@ -60,11 +60,11 @@ public sealed class WindowSheetlet<T> : Sheetlet<T>
             E<Label>()
                 .Class(DefaultWindow.StyleClassWindowTitle)
                 .FontColor(sheet.HighlightPalette.Text)
-                .Font(sheet.BaseFont.GetFont(14, FontKind.Bold)),
+                .Font(ResCache.GetFont("/Fonts/_Oathlord/Cinzel/CinzelDecorative-Bold.ttf", 13)), // Oathlord - Hardcoded to Cinzel
             E<Label>()
                 .Class("windowTitleAlert")
                 .FontColor(Color.White)
-                .Font(sheet.BaseFont.GetFont(14, FontKind.Bold)),
+                .Font(ResCache.GetFont("/Fonts/_Oathlord/Cinzel/CinzelDecorative-Bold.ttf", 13)), // Oathlord - Hardcoded to Cinzel
             // TODO: maybe also change everything here to `NanoWindow` or something
             E()
                 .Class(DefaultWindow.StyleClassWindowPanel)
@@ -104,7 +104,8 @@ public sealed class WindowSheetlet<T> : Sheetlet<T>
             // Title
             E<Label>()
                 .Class("FancyWindowTitle") // TODO: hardcoding class name
-                .Font(ResCache.GetFont("/Fonts/Boxfont-round/Boxfont Round.ttf", 13)) // TODO: hardcoding font
+                .Font(ResCache.GetFont("/Fonts/_Oathlord/Cinzel/CinzelDecorative-Regular.ttf", 13)) // Oathlord - Changed to Cinzel
+                .Margin(new Thickness(4, 0, 0, 0)) // Oathlord
                 .FontColor(sheet.HighlightPalette.Text),
 
             // Help Button

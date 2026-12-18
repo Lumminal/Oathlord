@@ -16,7 +16,7 @@ public partial class NanotrasenStylesheet : CommonStylesheet
     public override NotoFontFamilyStack BaseFont { get; } // TODO: NotoFontFamilyStack is temporary
 
 
-    public static readonly ResPath TextureRoot = new("/Textures/Interface/Nano");
+    public static readonly ResPath TextureRoot = new("/Textures/Interface/Oathlord"); // Oathlord - Changed to point to our textures
 
     public override Dictionary<Type, ResPath[]> Roots => new()
     {
